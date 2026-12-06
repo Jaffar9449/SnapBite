@@ -31,7 +31,7 @@ SnapBite/
         ├── routes/           # `/api` route definitions
         ├── controllers/      # Request handling and response headers
         ├── services/         # Groq SDK integration + realistic mock fallback
-        └── middleware/       # Input validation, rate limiting, global errors
+        └── middleware/       # Origin guard, input validation, rate limiting, global errors
 ```
 
 ---
@@ -94,7 +94,7 @@ Because SnapBite has a React frontend (`/client`) and a Node/Express AI proxy (`
    - **Start Command**: `npm start`
    - **Environment Variables**:
      - `GROQ_API_KEY` = your real Groq API key
-     - `CLIENT_ORIGIN` = your deployed frontend URL (e.g., `https://snapbite.vercel.app`)
+     - `CLIENT_ORIGIN` = your deployed frontend URL (e.g., `https://snapbite.vercel.app`; supports comma-separated origins for multiple domains, and `/api/analyze-food` + `/api/suggest-recipes` reject requests whose `Origin`/`Referer` doesn't match)
 
 2. **Frontend (`/client`) → Vercel** *(or Netlify)*
    - Import the same GitHub repo on [vercel.com](https://vercel.com) → **Add New Project**.
